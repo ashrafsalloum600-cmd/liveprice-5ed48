@@ -102,6 +102,10 @@ class FirestoreService {
       if (ops == 400) await flush();
     }
     await flush();
+    await _db.doc('settings/pricing').set(
+      {'pricesUpdatedAt': FieldValue.serverTimestamp()},
+      SetOptions(merge: true),
+    );
     if (totalBatches == 0) onProgress?.call(1, 'جاري نشر الكتالوج');
     return snapshot.docs.length;
   }
